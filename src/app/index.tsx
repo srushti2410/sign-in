@@ -1,98 +1,170 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { FontAwesome } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function Index() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View style={styles.container}>
+      <Text style={styles.title}>Sign In</Text>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <Text style={styles.subtitle}>
+        Let’s experience the joy of telecare AI.
+      </Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <Text style={styles.label}>Email Address</Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <TextInput
+        placeholder="mobiledev@gmail.com"
+        placeholderTextColor="#999"
+        style={styles.activeInput}
+      />
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <Text style={styles.label}>Password</Text>
+
+      <TextInput
+        placeholder="Enter your password"
+        placeholderTextColor="#999"
+        style={styles.input}
+      />
+
+      <TouchableOpacity style={{ marginBottom: 30 }}>
+        <LinearGradient
+          colors={["#6a66bf", "#e072ae", "#d159e1"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={{
+            paddingVertical: 18,
+            borderRadius: 18,
+            alignItems: "center",
+          }}
+        >
+          <Text style={styles.buttonText}>Sign In</Text>
+        </LinearGradient>
+      </TouchableOpacity>
+
+      <View style={styles.socialContainer}>
+        <TouchableOpacity style={styles.socialBtn}>
+          <FontAwesome name="facebook" size={24} color="#333" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.socialBtn}>
+          <FontAwesome name="google" size={24} color="#333" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.socialBtn}>
+          <FontAwesome name="instagram" size={24} color="#333" />
+        </TouchableOpacity>
+      </View>
+
+      <Text style={styles.footer}>
+        Don’t have an account? <Text style={styles.signup}>Sign Up.</Text>
+      </Text>
+
+      <Text style={styles.forgot}>Forgot your password?</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#ECEEEA",
+    justifyContent: "center",
+    paddingHorizontal: 25,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
+
   title: {
-    textAlign: 'center',
+    fontSize: 42,
+    fontWeight: "bold",
+    textAlign: "center",
+    color: "#0e0000",
   },
-  code: {
-    textTransform: 'uppercase',
+
+  subtitle: {
+    textAlign: "center",
+    color: "#777",
+    marginTop: 15,
+    marginBottom: 30,
+    fontSize: 14,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  label: {
+    fontSize: 14,
+    fontWeight: "600",
+    marginBottom: 8,
+    color: "#333",
+  },
+
+  activeInput: {
+    backgroundColor: "#fff",
+    borderWidth: 1,
+    borderRadius: 18,
+    padding: 18,
+    marginBottom: 20,
+    fontSize: 15,
+  },
+
+  input: {
+    backgroundColor: "#fff",
+    borderRadius: 18,
+    borderWidth: 1,
+    padding: 18,
+    marginBottom: 25,
+    fontSize: 15,
+  },
+
+  button: {
+    backgroundColor: "#696464",
+    paddingVertical: 18,
+    borderRadius: 18,
+    alignItems: "center",
+    marginBottom: 30,
+  },
+
+  buttonText: {
+    color: "#fff",
+    fontSize: 17,
+    fontWeight: "bold",
+  },
+
+  socialContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 15,
+    marginBottom: 25,
+  },
+
+  socialBtn: {
+    width: 55,
+    height: 55,
+    backgroundColor: "#fff",
+    borderRadius: 18,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  footer: {
+    textAlign: "center",
+    color: "#555",
+    fontSize: 14,
+  },
+
+  signup: {
+    color: "#ca63b5",
+    fontWeight: "bold",
+  },
+
+  forgot: {
+    textAlign: "center",
+    marginTop: 10,
+    color: "#696468",
+    fontSize: 14,
   },
 });
